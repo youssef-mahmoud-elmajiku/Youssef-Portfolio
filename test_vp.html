@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+  <div id="out"></div>
+  <script>
+    document.getElementById("out").innerText = "INNER: " + window.innerWidth + " x " + window.innerHeight + " | MATCH 768: " + window.matchMedia("(max-width: 768px)").matches;
+  </script>
+</body>
+</html>

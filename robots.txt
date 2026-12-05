@@ -1,0 +1,26 @@
+# Robots.txt for https://youssef-mahmoud.gt.tc
+# Fully RFC-compliant search engine crawler configuration
+
+User-agent: *
+Allow: /
+Allow: /assets/
+Allow: /website-demo-image/
+Allow: /CV_ATS.html
+Allow: /Youssef_Mahmoud_Senior_Software_Engineer_CV.pdf
+Allow: /google249239cb24e3f32b.html
+Disallow: /task.html
+
+User-agent: Googlebot
+Allow: /
+Allow: /google249239cb24e3f32b.html
+
+User-agent: Googlebot-Image
+Allow: /assets/images/
+Allow: /website-demo-image/
+
+User-agent: Bingbot
+Allow: /
+
+# Sitemap Index
+Sitemap: https://youssef-mahmoud.gt.tc/sitemap.xml
+Host: https://youssef-mahmoud.gt.tc

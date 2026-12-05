@@ -1,0 +1,32 @@
+{
+  "name": "Youssef Mahmoud (يوسف محمود) | Senior Software Engineer",
+  "short_name": "Youssef Mahmoud",
+  "description": "Official Portfolio & Systems of Youssef Mahmoud - Senior Full Stack, Mobile & Applied AI Engineer (7+ Years Exp)",
+  "id": "youssef-mahmoud-portfolio",
+  "start_url": "https://youssef-mahmoud.gt.tc/",
+  "scope": "https://youssef-mahmoud.gt.tc/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#060913",
+  "theme_color": "#06b6d4",
+  "lang": "en",
+  "categories": [
+    "portfolio",
+    "technology",
+    "developer",
+    "software"
+  ],
+  "icons": [
+    {
+      "src": "./assets/images/logo.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "./assets/images/youssef-mahmoud.png",
+      "sizes": "1145x1374",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  
+  <!-- Main Portfolio Homepage -->
+  <url>
+    <loc>https://youssef-mahmoud.gt.tc/</loc>
+    <lastmod>2026-10-10</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://youssef-mahmoud.gt.tc/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://youssef-mahmoud.gt.tc/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://youssef-mahmoud.gt.tc/" />
+    
+    <!-- Primary Profile Avatar -->
+    <image:image>
+      <image:loc>https://youssef-mahmoud.gt.tc/assets/images/youssef-mahmoud.png</image:loc>
+      <image:title>Youssef Mahmoud - Senior Software Engineer &amp; Applied AI Architect</image:title>
+      <image:caption>Official profile photo of Youssef Mahmoud (يوسف محمود) - Senior Full Stack, Mobile and Applied AI Engineer</image:caption>
+    </image:image>
+    
+    <!-- Production Projects Visual Index -->
+    <image:image>
+      <image:loc>https://youssef-mahmoud.gt.tc/assets/images/project-seismoscope.png</image:loc>
+      <image:title>SeismoScope ML Project - Youssef Mahmoud</image:title>
+      <image:caption>Scientific earthquake machine learning system analyzing 72,583 global events with XGBoost and SHAP</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://youssef-mahmoud.gt.tc/assets/images/project-4.png</image:loc>
+      <image:title>ELMAJIKU Vault Encrypted Flutter App - Youssef Mahmoud</image:title>
+      <image:caption>Zero-Knowledge AES-256 GCM encrypted personal digital vault mobile application in Flutter</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://youssef-mahmoud.gt.tc/assets/images/project-hawalek.png</image:loc>
+      <image:title>Hawalek Super-App Platform - Youssef Mahmoud</image:title>
+      <image:caption>Multi-vendor commercial directory, marketplace, and booking ecosystem built with Laravel 11 and React 19</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://youssef-mahmoud.gt.tc/assets/images/CodeZone%20LMS%20%26%20Anti-Cheat%20Examination%20Portal.jpeg</image:loc>
+      <image:title>CodeZone LMS and Anti-Cheat System - Youssef Mahmoud</image:title>
+      <image:caption>Enterprise programming academy LMS with active exam anti-cheating engine and question banks</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://youssef-mahmoud.gt.tc/assets/images/project-enactus.png</image:loc>
+      <image:title>ENACTUS HTI Organization Hub - Youssef Mahmoud</image:title>
+      <image:caption>Official organizational management platform for ENACTUS Higher Technological Institute</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://youssef-mahmoud.gt.tc/assets/images/Dual-Core%20Hub%20Academic%20%26%20Agency%20OS.jpg</image:loc>
+      <image:title>Dual-Core Hub Academic and Agency OS - Youssef Mahmoud</image:title>
+      <image:caption>Cross-platform productivity AI operating system with Google Gemini lecture summarization</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://youssef-mahmoud.gt.tc/assets/images/PlantGuardAI%20Crop%20Disease%20Diagnostics%20Ecosystem.jpg</image:loc>
+      <image:title>PlantGuardAI Computer Vision Diagnostics - Youssef Mahmoud</image:title>
+      <image:caption>Deep learning convolutional neural network ecosystem for crop disease diagnosis</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://youssef-mahmoud.gt.tc/assets/images/HotelFlow%20Visual%20Database%20%26%20Hotel%20Management.jpg</image:loc>
+      <image:title>HotelFlow Visual Database and ERP - Youssef Mahmoud</image:title>
+      <image:caption>Interactive database ERD node visualizer and hotel management platform</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://youssef-mahmoud.gt.tc/assets/images/Logistics%20%26%20Enterprise%20Warehouse%20System.jpg</image:loc>
+      <image:title>Logistics and Enterprise Warehouse ERP - Youssef Mahmoud</image:title>
+      <image:caption>Supply chain inventory management and multi-warehouse logistics system</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://youssef-mahmoud.gt.tc/assets/images/Cyber%20Finance%20Pro%20Max.jpg</image:loc>
+      <image:title>Cyber Finance Pro Max Financial Dashboard - Youssef Mahmoud</image:title>
+      <image:caption>High-performance dark neon accounting and cashflow management system</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://youssef-mahmoud.gt.tc/assets/images/GeminiDash%20Pro%20AI%20Dataset%20Explorer%20%26%20Chat.jpg</image:loc>
+      <image:title>GeminiDash Pro Generative AI Analytics - Youssef Mahmoud</image:title>
+      <image:caption>Natural language dataset analytics dashboard powered by Google Gemini API</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://youssef-mahmoud.gt.tc/assets/images/Elmajiku%20Code%20Hub%20Developer%20Platform%20%26%20Hybrid%20App.jpg</image:loc>
+      <image:title>Elmajiku Code Hub Developer Platform - Youssef Mahmoud</image:title>
+      <image:caption>Developer suite and hybrid Android Capacitor app with AI coding assistant</image:caption>
+    </image:image>
+  </url>
+
+  <!-- Dedicated ATS Web Resume -->
+  <url>
+    <loc>https://youssef-mahmoud.gt.tc/CV_ATS.html</loc>
+    <lastmod>2026-10-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://youssef-mahmoud.gt.tc/CV_ATS.html" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://youssef-mahmoud.gt.tc/CV_ATS.html" />
+  </url>
+
+  <!-- Official PDF Resume Document -->
+  <url>
+    <loc>https://youssef-mahmoud.gt.tc/Youssef_Mahmoud_Senior_Software_Engineer_CV.pdf</loc>
+    <lastmod>2026-10-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+</urlset>

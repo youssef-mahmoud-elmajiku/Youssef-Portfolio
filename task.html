@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار المعلومات التقنية</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .description {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .quiz-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .question:last-of-type {
+            border-bottom: none;
+        }
+        
+        .question-number {
+            font-weight: bold;
+            color: #2575fc;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .question-text {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .option {
+            padding: 12px 15px;
+            border: 2px solid #e1e5ee;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+        
+        .option:hover {
+            background-color: #f0f4ff;
+            border-color: #a0b8ff;
+        }
+        
+        .option.selected {
+            background-color: #e3eeff;
+            border-color: #2575fc;
+        }
+        
+        .option.correct {
+            background-color: #e7f7ef;
+            border-color: #28a745;
+        }
+        
+        .option.incorrect {
+            background-color: #fde8e8;
+            border-color: #dc3545;
+        }
+        
+        .option-letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            background-color: #e1e5ee;
+            border-radius: 50%;
+            margin-left: 10px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .selected .option-letter {
+            background-color: #2575fc;
+            color: white;
+        }
+        
+        .correct .option-letter {
+            background-color: #28a745;
+            color: white;
+        }
+        
+        .incorrect .option-letter {
+            background-color: #dc3545;
+            color: white;
+        }
+        
+        .feedback {
+            margin-top: 10px;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            display: none;
+        }
+        
+        .feedback.correct {
+            background-color: #e7f7ef;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        
+        .feedback.incorrect {
+            background-color: #fde8e8;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            margin-top: 20px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        .results {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+        }
+        
+        .results h2 {
+            color: #2575fc;
+            margin-bottom: 20px;
+        }
+        
+        .score {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #6a11cb;
+            margin: 20px 0;
+        }
+        
+        .message {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .restart-btn {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        
+        .restart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .quiz-container {
+                padding: 15px;
+            }
+            
+            .question-text {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>اختبار المعلومات التقنية</h1>
+        <p class="description">اختبر معرفتك في HTML، CSS، وJavaScript</p>
+    </header>
+    
+    <div class="quiz-container" id="quiz">
+        <!-- سيتم إضافة الأسئلة هنا عبر JavaScript -->
+    </div>
+    
+    <button class="submit-btn" id="submit">تقديم الإجابات</button>
+    
+    <div class="results" id="results">
+        <h2>نتيجة الاختبار</h2>
+        <div class="score" id="score">0/30</div>
+        <p class="message" id="message"></p>
+        <button class="restart-btn" id="restart">إعادة الاختبار</button>
+    </div>
+
+    <script>
+        // بيانات الأسئلة
+        const quizData = [
+            {
+                question: "يُعتبر HTML لغة برمجة (Programming Language) تحتوي على منطق شرطي وحلقات تكرارية بشكل افتراضي.",
+                options: ["صواب", "خطأ"],
+                correct: 1,
+                explanation: "HTML ليست لغة برمجة، بل هي لغة ترميز (Markup Language) تستخدم لبناء هيكل الصفحة ولا تحتوي على منطق برمجي."
+            },
+            {
+                question: "في CSS، ما هي الخاصية المستخدمة لتغيير لون خلفية عنصر ما؟",
+                options: ["color", "background-color", "bgcolor", "background-image"],
+                correct: 1,
+                explanation: "الخاصية background-color هي المستخدمة لتغيير لون خلفية العنصر في CSS."
+            },
+            {
+                question: "ما هو الغرض الأساسي من الوسم <canvas> في HTML5؟",
+                options: ["عرض جداول البيانات", "رسم الرسومات (Graphics) عبر البرمجة (JS)", "تضمين ملفات الفيديو", "إنشاء نماذج إدخال"],
+                correct: 1,
+                explanation: "الوسم <canvas> يُستخدم لرسم الرسومات عبر JavaScript بشكل ديناميكي."
+            },
+            {
+                question: "في JavaScript، ما هو ناتج العملية: typeof null؟",
+                options: ["'null'", "'undefined'", "'object'", "'number'"],
+                correct: 2,
+                explanation: "typeof null يعيد 'object'، وهذا سلوك معروف في JavaScript يعتبر خطأ تصميم في اللغة."
+            },
+            {
+                question: "ما الفرق بين == و === في JavaScript؟",
+                options: ["لا يوجد فرق", "=== تقارن القيمة والنوع معاً (Strict Equality)", "== تقارن النوع فقط", "=== تستخدم للأرقام فقط"],
+                correct: 1,
+                explanation: "المعامل === يقارن القيمة والنوع معاً، بينما == تقوم بتحويل الأنواع قبل المقارنة."
+            },
+            {
+                question: "أي مما يلي يمثل الترتيب الصحيح لنموذج الصندوق (Box Model) من الداخل إلى الخارج؟",
+                options: ["Content -> Margin -> Border -> Padding", "Content -> Padding -> Border -> Margin", "Border -> Content -> Padding -> Margin", "Padding -> Content -> Margin -> Border"],
+                correct: 1,
+                explanation: "نموذج الصندوق في CSS يبدأ بالمحتوى (Content)، ثم الحشوة (Padding)، ثم الحدود (Border)، وأخيراً الهامش (Margin)."
+            },
+            {
+                question: "الـ DOM هو اختصار لـ 'Document Object Model'.",
+                options: ["صواب", "خطأ"],
+                correct: 0,
+                explanation: "نعم، DOM هو اختصار لـ Document Object Model، وهو تمثيل برمجي لمحتوى الصفحة يتيح للبرامج النصية تعديل المحتوى والمظهر والهيكل."
+            },
+            {
+                question: "في Flexbox، ما الخاصية التي تُستخدم لتوزيع المساحات بين العناصر على المحور الرئيسي (Main Axis)?",
+                options: ["align-items", "justify-content", "flex-direction", "flex-wrap"],
+                correct: 1,
+                explanation: "الخاصية justify-content تُستخدم لتوزيع المساحات بين العناصر على المحور الرئيسي في Flexbox."
+            },
+            {
+                question: "ماذا يعني مصطلح 'Hoisting' في JavaScript؟",
+                options: ["رفع مستوى الصوت", "نقل تعريفات المتغيرات والدوال إلى أعلى النطاق (Scope) قبل التنفيذ", "استيراد المكتبات", "ضغط الكود"],
+                correct: 1,
+                explanation: "الرفع (Hoisting) هو آلية في JavaScript ترفع تعريفات المتغيرات والدوال إلى أعلى نطاقها قبل تنفيذ الكود."
+            },
+            {
+                question: "عند استخدام const لتعريف مصفوفة (Array)، لا يمكن تعديل محتويات هذه المصفوفة (إضافة أو حذف عناصر) أبدًا.",
+                options: ["صواب", "خطأ"],
+                correct: 1,
+                explanation: "خطأ، يمكن تعديل محتويات المصفوفة المعرفة بـ const، لكن لا يمكن إعادة تعيين المصفوفة نفسها."
+            },
+            {
+                question: "وظيفة z-index في CSS هي التحكم في شفافية العنصر.",
+                options: ["صواب", "خطأ"],
+                correct: 1,
+                explanation: "خطأ، z-index تتحكم في ترتيب طبقات العناصر (stack order) وليس في شفافيتها."
+            },
+            {
+                question: "أي مما يلي ليس من طرق تخزين البيانات في المتصفح (Client-side)?",
+                options: ["LocalStorage", "SessionStorage", "Cookies", "ServerSideDatabase"],
+                correct: 3,
+                explanation: "ServerSideDatabase ليس من طرق تخزين البيانات في جانب العميل، بل هو تخزين في جانب الخادم."
+            },
+            {
+                question: "دالة preventDefault() عند تطبيقها على حدث، تقوم بمنع السلوك الافتراضي للمتصفح (مثل إرسال النموذج).",
+                options: ["صواب", "خطأ"],
+                correct: 0,
+                explanation: "صواب، preventDefault() تمنع السلوك الافتراضي للمتصفح المرتبط بالحدث."
+            },
+            {
+                question: "ما هو الـ 'Virtual DOM'?",
+                options: ["متصفح وهمي لتجربة الكود", "نسخة خفيفة من الـ DOM في الذاكرة لتحسين الأداء (كما في React)", "تقنية للواقع الافتراضي", "عنصر HTML جديد"],
+                correct: 1,
+                explanation: "الـ Virtual DOM هو نسخة خفيفة من DOM الحقيقي تُخزن في الذاكرة، تُستخدم في مكتبات مثل React لتحسين الأداء."
+            },
+            {
+                question: "وحدة القياس rem في CSS نسبية وتعتمد على حجم خط العنصر الجذر (html).",
+                options: ["صواب", "خطأ"],
+                correct: 0,
+                explanation: "صواب، rem تعتمد على حجم خط العنصر الجذر (عادة العنصر html)."
+            },
+            {
+                question: "في ES6، ما هي الكلمة المفتاحية لتصدير دالة أو متغير لملف آخر؟",
+                options: ["send", "return", "export", "external"],
+                correct: 2,
+                explanation: "الكلمة المفتاحية export تُستخدم لتصدير الدوال والمتغيرات في ES6 Modules."
+            },
+            {
+                question: "الحدث onload يتم تفعيله بمجرد تحميل كود HTML فقط، دون انتظار الصور.",
+                options: ["صواب", "خطأ"],
+                correct: 1,
+                explanation: "خطأ، onload ينتظر تحميل الصفحة بالكامل بما فيها الصور والموارد الأخرى."
+            },
+            {
+                question: "الـ 'Closure' في JavaScript يسمح للدالة بالوصول إلى المتغيرات في نطاقها الخارجي حتى بعد انتهاء تنفيذ الدالة الخارجية.",
+                options: ["صواب", "خطأ"],
+                correct: 0,
+                explanation: "صواب، الـ Closure يحتفظ بإمكانية الوصول إلى المتغيرات في النطاق الخارجي حتى بعد انتهاء تنفيذ الدالة الخارجية."
+            },
+            {
+                question: "مصطلح 'Event Bubbling' يعني انتشار الحدث من العنصر المستهدف صعوداً إلى الآباء (Parents).",
+                options: ["صواب", "خطأ"],
+                correct: 0,
+                explanation: "صواب، Event Bubbling هو آلية تنتقل فيها الأحداث من العنصر المستهدف إلى عناصره الأصلية."
+            },
+            {
+                question: "ماذا يعني كود حالة HTTP رقم 404؟",
+                options: ["تم الطلب بنجاح (OK)", "خطأ في السيرفر (Server Error)", "غير موجود (Not Found)", "تم النقل (Moved)"],
+                correct: 2,
+                explanation: "كود الحالة 404 يعني أن المورد المطلوب غير موجود على الخادم."
+            },
+            {
+                question: "في React، الغرض من استخدام key في القوائم هو ترتيب العناصر أبجدياً.",
+                options: ["صواب", "خطأ"],
+                correct: 1,
+                explanation: "خطأ، key يُستخدم لمساعدة React في تحديد العناصر التي تغيرت أو أضيفت أو حذفت، وليس للترتيب الأبجدي."
+            },
+            {
+                question: "ما هو الفرق الأساسي بين CSS Grid و Flexbox؟",
+                options: ["لا يوجد فرق", "Flexbox أحادي البعد (صف أو عمود)، بينما Grid ثنائي الأبعاد (صف وعمود معاً)", "Grid تقنية قديمة", "Flexbox للصور فقط"],
+                correct: 1,
+                explanation: "Flexbox مصمم للتخطيطات أحادية البعد (صف أو عمود)، بينما Grid مصمم للتخطيطات ثنائية الأبعاد (صف وعمود معاً)."
+            },
+            {
+                question: "الوعود (Promises) في JavaScript تُستخدم للتعامل مع العمليات المتزامنة (Synchronous) فقط.",
+                options: ["صواب", "خطأ"],
+                correct: 1,
+                explanation: "خطأ، الوعود تُستخدم للتعامل مع العمليات غير المتزامنة (Asynchronous)."
+            },
+            {
+                question: "مبادرة WAI-ARIA تهدف إلى تحسين إمكانية الوصول (Accessibility) للمواقع.",
+                options: ["صواب", "خطأ"],
+                correct: 0,
+                explanation: "صواب، WAI-ARIA (Web Accessibility Initiative - Accessible Rich Internet Applications) تهدف إلى جعل محتوى الويب أكثر إتاحة للأشخاص ذوي الإعاقات."
+            },
+            {
+                question: "ما هو 'Critical Rendering Path'?",
+                options: ["مسار شراء المستخدم للمنتج", "تسلسل الخطوات التي يقوم بها المتصفح لتحويل الكود إلى بكسلات على الشاشة", "طريقة لكتابة CSS", "مسار الملفات على الخادم"],
+                correct: 1,
+                explanation: "Critical Rendering Path هو تسلسل الخطوات التي يقوم بها المتصفح لتحويل HTML وCSS وJavaScript إلى بكسلات على الشاشة."
+            },
+            {
+                question: "استخدام Semantic HTML (مثل <nav>, <article>) يساعد في تحسين السيو (SEO).",
+                options: ["صواب", "خطأ"],
+                correct: 0,
+                explanation: "صواب، استخدام العناصر الدلالية في HTML يساعد محركات البحث على فهم محتوى الصفحة بشكل أفضل، مما يحسن SEO."
+            },
+            {
+                question: "اختصار SPA يشير إلى 'Single Page Application'.",
+                options: ["صواب", "خطأ"],
+                correct: 0,
+                explanation: "صواب، SPA هو اختصار لـ Single Page Application، وهي تطبيقات ويب تعمل في صفحة واحدة مع تحديث المحتوى ديناميكياً."
+            },
+            {
+                question: "مشكلة CORS تحدث عادة عندما تطلب موارد من نفس النطاق (Domain) الذي تتواجد فيه.",
+                options: ["صواب", "خطأ"],
+                correct: 1,
+                explanation: "خطأ، مشكلة CORS تحدث عند طلب موارد من نطاق مختلف (Cross-Origin) عن النطاق الحالي."
+            },
+            {
+                question: "تقنية 'Debouncing' تستخدم لتأخير تنفيذ الدالة حتى يتوقف تكرار الحدث لفترة محددة (لتحسين الأداء).",
+                options: ["صواب", "خطأ"],
+                correct: 0,
+                explanation: "صواب، Debouncing تُستخدم لتأخير تنفيذ الدالة حتى يتوقف تكرار الحدث لفترة محددة، مما يحسن الأداء."
+            },
+            {
+                question: "مصطلح 'Hydration' يعني عملية تحويل الـ HTML الساكن (المولد في السيرفر) إلى صفحة تفاعلية في المتصفح.",
+                options: ["صواب", "خطأ"],
+                correct: 0,
+                explanation: "صواب، Hydration هي عملية إضافة التفاعلية إلى HTML الساكن المولد في الخادم، كما يحدث في تطبيقات مثل Next.js."
+            }
+        ];
+
+        // تهيئة المتغيرات
+        const quizContainer = document.getElementById('quiz');
+        const submitButton = document.getElementById('submit');
+        const resultsContainer = document.getElementById('results');
+        const scoreElement = document.getElementById('score');
+        const messageElement = document.getElementById('message');
+        const restartButton = document.getElementById('restart');
+
+        let currentQuestion = 0;
+        let score = 0;
+        let userAnswers = new Array(quizData.length).fill(null);
+
+   
+        // عرض الأسئلة
+        function displayQuestions() {
+            quizContainer.innerHTML = '';
+            
+            quizData.forEach((questionData, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'question';
+                
+                const questionNumber = document.createElement('div');
+                questionNumber.className = 'question-number';
+                questionNumber.textContent = `سؤال ${index + 1} من ${quizData.length}`;
+                
+                const questionText = document.createElement('div');
+                questionText.className = 'question-text';
+                questionText.textContent = questionData.question;
+                
+                const optionsContainer = document.createElement('div');
+                optionsContainer.className = 'options';
+                
+                questionData.options.forEach((option, optionIndex) => {
+                    const optionElement = document.createElement('div');
+                    optionElement.className = 'option';
+                    if (userAnswers[index] === optionIndex) {
+                        optionElement.classList.add('selected');
+                    }
+                    
+                    optionElement.innerHTML = `
+                        <span class="option-letter">${String.fromCharCode(65 + optionIndex)}</span>
+                        <span class="option-text">${option}</span>
+                    `;
+                    
+                    optionElement.addEventListener('click', () => selectOption(index, optionIndex));
+                    optionsContainer.appendChild(optionElement);
+                });
+                
+                const feedbackElement = document.createElement('div');
+                feedbackElement.className = 'feedback';
+                feedbackElement.id = `feedback-${index}`;
+                
+                questionElement.appendChild(questionNumber);
+                questionElement.appendChild(questionText);
+                questionElement.appendChild(optionsContainer);
+                questionElement.appendChild(feedbackElement);
+                
+                quizContainer.appendChild(questionElement);
+            });
+        }
+
+        // اختيار إجابة
+        function selectOption(questionIndex, optionIndex) {
+            userAnswers[questionIndex] = optionIndex;
+            displayQuestions();
+        }
+
+        // تقديم الإجابات وعرض النتيجة
+        function submitQuiz() {
+            score = 0;
+            
+            quizData.forEach((questionData, index) => {
+                const feedbackElement = document.getElementById(`feedback-${index}`);
+                const optionElements = document.querySelectorAll(`#quiz .question:nth-child(${index + 1}) .option`);
+                
+                if (userAnswers[index] === questionData.correct) {
+                    score++;
+                    optionElements[userAnswers[index]].classList.add('correct');
+                    feedbackElement.textContent = `إجابة صحيحة! ${questionData.explanation}`;
+                    feedbackElement.className = 'feedback correct';
+                } else if (userAnswers[index] !== null) {
+                    optionElements[userAnswers[index]].classList.add('incorrect');
+                    optionElements[questionData.correct].classList.add('correct');
+                    feedbackElement.textContent = `إجابة خاطئة. ${questionData.explanation}`;
+                    feedbackElement.className = 'feedback incorrect';
+                } else {
+                    optionElements[questionData.correct].classList.add('correct');
+                    feedbackElement.textContent = `لم تختر إجابة. ${questionData.explanation}`;
+                    feedbackElement.className = 'feedback incorrect';
+                }
+            });
+            
+            // عرض النتيجة
+            scoreElement.textContent = `${score}/${quizData.length}`;
+            
+            let message = '';
+            if (score === quizData.length) {
+                message = 'ممتاز! لديك معرفة تقنية قوية جداً!';
+            } else if (score >= quizData.length * 0.8) {
+                message = 'جيد جداً! لديك معرفة تقنية ممتازة!';
+            } else if (score >= quizData.length * 0.6) {
+                message = 'جيد! لديك معرفة تقنية جيدة!';
+            } else if (score >= quizData.length * 0.4) {
+                message = 'مقبول! يمكنك تحسين معرفتك التقنية بالمزيد من الدراسة.';
+            } else {
+                message = 'ضعيف! تحتاج إلى دراسة أكثر في المجال التقني.';
+            }
+            
+            messageElement.textContent = message;
+            resultsContainer.style.display = 'block';
+            
+            // تمرير إلى قسم النتائج
+            resultsContainer.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // إعادة تعيين الاختبار
+        function restartQuiz() {
+            userAnswers = new Array(quizData.length).fill(null);
+            score = 0;
+            resultsContainer.style.display = 'none';
+            displayQuestions();
+            
+            // العودة إلى أعلى الصفحة
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // إضافة المستمعين للأحداث
+        submitButton.addEventListener('click', submitQuiz);
+        restartButton.addEventListener('click', restartQuiz);
+
+        // بدء الاختبار
+        displayQuestions();
+    </script>
+</body>
+</html>
